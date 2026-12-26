@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed Barber, N6REB</title>
+<meta name="description" content="A plain guide to amateur (ham) radio in the US: licenses, bands, phonetic alphabet, Q codes and Morse.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="/_track.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<nav><a href="#license">Get licensed</a><a href="#bands">Bands</a><a href="#talk">On-air language</a><a href="#morse">Morse</a><a href="#ask">Ask a question</a></nav>
+<h1>Reed Barber, N6REB</h1>
+<p><strong>Talk to the world with your own radio.</strong></p>
+<p>Amateur radio, or ham radio, is a licensed hobby for experimenting, chatting across town or across oceans, and helping out when other communications fail. It can’t be used for business.</p>
+<a class="btn" href="#ask" data-track="cta">Ask a question</a>
+
+<div class="dial">
+<div class="freq" id="f" aria-live="polite"></div>
+<p id="d"></p>
+<input type="range" id="tune" min="0" max="7" value="6" aria-label="Choose a band">
+<div class="ticks"><span>80 m</span><span>Turn the dial to explore the bands</span><span>70 cm</span></div>
+</div>
+
+<h2 id="license">Get licensed (United States)</h2>
+<p>You need an FCC license to transmit, but anyone may listen to the ham bands. There is no Morse test.</p>
+<div class="scroll"><table>
+<tr><th>License</th><th>Exam</th><th>What it opens up</th></tr>
+<tr><td>Technician</td><td>35 questions, 26 to pass</td><td>All amateur privileges above 50 MHz, plus limited HF</td></tr>
+<tr><td>General</td><td>35 questions, 26 to pass</td><td>Much of the HF spectrum, for long-distance contacts</td></tr>
+<tr><td>Amateur Extra</td><td>50 questions, 37 to pass</td><td>All US amateur privileges</td></tr>
+</table></div>
+<p>Study the public question pool, then take the exam with volunteer examiners, in person or online. The FCC application fee is $35, exam sessions may charge their own fee, and a license lasts 10 years. <a href="https://www.arrl.org/find-an-amateur-radio-license-exam-session">Find an exam session at ARRL</a>.</p>
+
+<h2 id="bands">Common bands</h2>
+<div class="scroll"><table id="bt"><tr><th>Band</th><th>MHz</th><th>Typical use</th></tr></table></div>
+<p>Privileges differ by license class and mode, so check a current band plan before transmitting.</p>
+
+<h2 id="talk">On-air language</h2>
+<p>Spell call signs with the phonetic alphabet, and identify with yours at least every 10 minutes and at the end of a contact.</p>
+<ul class="abc" id="abc"></ul>
+<div class="scroll"><table>
+<tr><td>CQ</td><td>Calling any station</td></tr><tr><td>73</td><td>Best regards</td></tr>
+<tr><td>QTH</td><td>My location</td></tr><tr><td>QSL</td><td>I acknowledge receipt</td></tr>
+<tr><td>QSO</td><td>A contact</td></tr><tr><td>QRM</td><td>Interference from other stations</td></tr>
+</table></div>
+
+<h2 id="morse">Try Morse code</h2>
+<label for="m">Type a word or call sign</label>
+<input type="text" id="m" value="CQ CQ" maxlength="40">
+<p id="code"></p>
+<button id="play">Play it</button>
+
+<h2 id="ask">Ask a question</h2>
+<form id="contact" method="post" action="/_form/contact">
+<label for="n">Name</label><input id="n" name="name" type="text" required>
+<label for="e">Email</label><input id="e" name="email" type="email" required>
+<label for="q">Your question</label><textarea id="q" name="message" rows="4" required></textarea>
+<input name="_gotcha" hidden tabindex="-1" autocomplete="off">
+<p><button>Send question</button></p>
+<p id="status" role="status"></p>
+</form>
+<footer>General information only. FCC Part 97 is the authority on US amateur rules.</footer>
+</main>
+<script>
+const B=[['80 m','3.5–4.0','Regional contacts, best at night'],['40 m','7.0–7.3','Day and night workhorse'],['20 m','14.0–14.35','Long-distance favorite, mostly daytime'],['15 m','21.0–21.45','Long distance when solar activity is good'],['10 m','28.0–29.7','Wide open in good solar conditions'],['6 m','50–54','Sporadic openings, the “magic band”'],['2 m','144–148','Local FM and repeaters; 146.52 is the FM calling frequency'],['70 cm','420–450','Local FM and repeaters; 446.000 is the FM calling frequency']];
+const $=id=>document.getElementById(id);
+B.forEach(b=>{const r=$('bt').insertRow();b.forEach(t=>r.insertCell().textContent=t)});
+const show=()=>{const b=B[$('tune').value];$('f').textContent=b[1]+' MHz';$('d').textContent=b[0]+': '+b[2]};
+$('tune').oninput=show;show();
+'Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu'.split(' ').forEach(w=>{const l=document.createElement('li');l.textContent=w;$('abc').append(l)});
+const C='.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --.. ----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----.'.split(' ');
+const K='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const enc=()=>$('m').value.toUpperCase().split(/\s+/).map(w=>[...w].map(c=>C[K.indexOf(c)]||'').join(' ')).join(' / ');
+const up=()=>$('code').textContent=enc();$('m').oninput=up;up();
+let ac;
+$('play').onclick=()=>{if(ac)ac.close();ac=new AudioContext();const u=.08;let t=ac.currentTime+.05;
+for(const s of enc()){if(s=='.'||s=='-'){const d=s=='.'?u:3*u,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=600;g.gain.value=.2;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d+u}else t+=s==' '?2*u:0}};
+$('contact').onsubmit=async e=>{e.preventDefault();const f=e.target;
+try{const r=await fetch('/_form/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+if(!r.ok)throw 0;f.reset();$('status').textContent='Question sent. Thank you.'}
+catch{$('status').textContent='Your question was not sent. Please try again.'}};
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+:root{--bg:#e9eef0;--ink:#14252e;--panel:#14303b;--glow:#ffc45c;--line:#b5c3c9;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b21;--ink:#e4eef2;--panel:#1b3d4a;--line:#35535f;--card:#152a33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:0 20px}
+h1,h2{font-family:'Barlow Semi Condensed',Barlow,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,8vw,4rem);margin:48px 0 12px}
+h2{font-size:1.8rem;margin:56px 0 12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:18px;padding:14px 0}
+.dial{background:var(--panel);color:#fff;border-radius:14px;padding:22px;margin-top:28px}
+.freq{font:600 clamp(2rem,9vw,3.4rem)/1 'Barlow Semi Condensed',sans-serif;color:var(--glow)}
+.dial input{width:100%;accent-color:var(--glow);height:36px}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;opacity:.8}
+.btn,button{display:inline-block;background:var(--glow);color:#14252e;border:0;border-radius:6px;padding:10px 20px;font:600 1rem Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.abc{columns:140px;list-style:none;padding:0}
+input[type=text],input[type=email],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+label{display:block;margin:12px 0 4px;font-weight:600}
+#code{font-size:1.6rem;min-height:2.6rem;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+footer{margin:56px 0 32px;font-size:.9rem}
